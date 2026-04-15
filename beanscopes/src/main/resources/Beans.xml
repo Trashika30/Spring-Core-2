@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans
+    http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- Bean SCOPES -->
+    <!-- 1. Singleton Scope -->
+
+    <bean id="item1" class="com.example.beanscopes.Item" scope="singleton">
+        <property name="id" value="1"/>
+        <property name="name" value="Carrot"/>
+        <property name="price" value="10.0"/>
+        <property name="quantity" value="5"/>
+    </bean>
+
+
+
+    <!-- NESTED CLASSES -->
+    <bean id="dept1" class="com.example.beanscopes.Department" >
+        <property name="deptid" value="101"/>
+        <property name="deptname" value="Electronics"/>
+        <property name="emp">
+            <bean class="com.example.beanscopes.Employee">
+                <property name="empid" value="1001"/>
+                <property name="empname" value="John Doe"/>
+            </bean>
+        </property>
+    </bean>
+      <!-- bean life cycle deciding in xml-->
+    <bean id="emp1"  class="com.example.beanscopes.Employee" init-method="start" destroy-method="stop">
+        <property name="empid" value="1002"/>
+        <property name="empname" value="Jane Smith"/>
+    </bean>
+     <!-- bean life cycle using annotation-->
+
+     <bean id="emp2"  class="com.example.beanscopes.Employee">
+        <property name="empid" value="1003"/>
+        <property name="empname" value="Jane"/>
+    </bean>
+
+
+</beans>
